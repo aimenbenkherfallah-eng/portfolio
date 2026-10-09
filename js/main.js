@@ -1,12 +1,9 @@
-/* ==========================================================================
-   Portfolio — Benkherfallah Aimen — interactions
-   ========================================================================== */
+
 
 document.addEventListener("DOMContentLoaded", () => {
-  // ---------- Year ----------
+  
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // ---------- Sticky nav ----------
   const nav = document.getElementById("nav");
   const backToTop = document.getElementById("backToTop");
   const onScroll = () => {
@@ -16,9 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateActiveLink();
   };
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  // ---------- Mobile nav ----------
+  onScroll()
   const navToggle = document.getElementById("navToggle");
   const navLinks = document.getElementById("navLinks");
   navToggle.addEventListener("click", () => {
@@ -34,7 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   );
 
-  // ---------- Active nav link ----------
   const sections = document.querySelectorAll("main section[id]");
   const linkMap = {};
   navLinks.querySelectorAll("a.nav-link").forEach((a) => {
@@ -52,7 +46,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (linkMap[current]) linkMap[current].classList.add("active");
   }
 
-  // ---------- Typing effect ----------
   const roles = [
     "AI Student @ USTHB",
     "MERN Stack Developer",
@@ -87,7 +80,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   type();
 
-  // ---------- Reveal on scroll ----------
   const revealEls = document.querySelectorAll(".reveal");
 
   // Manual viewport check — works even if IntersectionObserver doesn't fire.
@@ -116,16 +108,14 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {
       revealInView();
     }
-    // Fallbacks: ensure anything already in the viewport shows up right away.
     window.addEventListener("load", () => requestAnimationFrame(revealInView));
     window.addEventListener("scroll", revealInView, { passive: true });
     revealInView();
   } else {
-    // No IntersectionObserver support: just show everything.
+    
     revealEls.forEach((el) => el.classList.add("visible"));
   }
 
-  // ---------- Animated counters ----------
   const counters = document.querySelectorAll(".fact-num");
   const runCounter = (el) => {
     const target = parseInt(el.dataset.count, 10);
@@ -159,7 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
     counters.forEach(runCounter);
   }
 
-  // ---------- Skill bars ----------
+  
   const bars = document.querySelectorAll(".bar-fill");
   if ("IntersectionObserver" in window) {
     const barObserver = new IntersectionObserver(
@@ -178,7 +168,6 @@ document.addEventListener("DOMContentLoaded", () => {
     bars.forEach((b) => (b.style.width = b.dataset.width));
   }
 
-  // ---------- Contact form ----------
   const form = document.getElementById("contactForm");
   form.addEventListener("submit", (e) => {
     e.preventDefault();
